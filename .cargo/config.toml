@@ -1,0 +1,24 @@
+# Static-link build matrix.
+#
+# Windows: MSVC + static CRT -> no VC++ redistributable, no MinGW runtime DLLs.
+# Linux:   musl target with static CRT -> single self-contained ELF.
+# macOS:   Rust dependencies are static, but Apple does not support static libc;
+#          libSystem remains a dynamic system dependency (no third-party dylibs).
+#
+# Local checks on this machine may use the MSVC target; CI builds each target on a
+# native runner (see .github/workflows/release.yml).
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.x86_64-unknown-linux-musl]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-unknown-linux-musl]
+rustflags = ["-C", "target-feature=+crt-static"]

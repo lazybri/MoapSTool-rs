@@ -1,0 +1,47 @@
+[package]
+name = "moapstool"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Cross-platform CLI for Sharp and Fujitsu MOAP(Symbian) feature phones"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/lazybri/MoapSTool-rs"
+readme = "README.md"
+
+[[bin]]
+name = "moapstool"
+path = "src/main.rs"
+
+[lib]
+name = "moapstool"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.6", features = ["derive", "wrap_help"] }
+crc = "3"
+ctrlc = "3.4"
+encoding_rs = "0.8"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+getrandom = "0.3"
+hex = "0.4"
+nusb = "0.2.9"
+percent-encoding = "2.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serialport = { version = "4.10", default-features = false }
+sha1 = "0.10"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

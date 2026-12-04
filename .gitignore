@@ -1,0 +1,33 @@
+# Python / build output
+target/
+**/*.rs.bk
+
+# Runtime artefacts from the reference tool and this rewrite
+captures/
+backups/
+dumps/
+logs/
+plans/
+sessions/
+validation/
+*.capture/
+.systemdump/
+/*.log
+
+# Temporary & partial transfer files
+*.partial
+*.partial.bin
+*.part
+*.part.json
+*.tmp
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code local settings
+.claude/settings.local.json
